@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arr-suite-mcp"
-version = "1.0.0"
+version = "1.1.0"
 description = "Intelligent MCP server for Plex and the complete *arr media automation suite (Sonarr, Radarr, Prowlarr, Bazarr, Overseerr)"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -50,8 +50,8 @@ Documentation = "https://github.com/shaktech786/arr-suite-mcp-server#readme"
 Repository = "https://github.com/shaktech786/arr-suite-mcp-server"
 Issues = "https://github.com/shaktech786/arr-suite-mcp-server/issues"
 
-[tool.setuptools]
-packages = ["arr_suite_mcp"]
+[tool.setuptools.packages.find]
+include = ["arr_suite_mcp*"]
 
 [tool.black]
 line-length = 100

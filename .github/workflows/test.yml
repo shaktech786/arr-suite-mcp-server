@@ -21,3 +21,18 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
       - run: pytest -q
+
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build
+      - run: python -m build
+      - run: python -m venv /tmp/wheel-venv
+      - run: /tmp/wheel-venv/bin/pip install dist/*.whl
+      # Run outside the checkout so the import resolves to the installed wheel, not the source tree.
+      - run: /tmp/wheel-venv/bin/python -c "import arr_suite_mcp.server, arr_suite_mcp.clients, arr_suite_mcp.routers, arr_suite_mcp.utils"
+        working-directory: /tmp
